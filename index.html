@@ -3,45 +3,197 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Undangan Digital - (Nama) &amp; (Nama)</title>
+  <title>Jasa Pembuatan Website, Undangan Digital &amp; Kartu Nama</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-    body { background: #f5f2eb; color: #222; padding: 20px; }
-    .card {
-      max-width: 460px; margin: auto; background: #fff;
-      border-radius: 16px; padding: 28px 22px; text-align: center;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: #f2f4f7; color: #1f2937; padding: 24px 16px; line-height: 1.5; }
+    .container { max-width: 760px; margin: auto; }
+
+    /* Header / Hero */
+    .hero {
+      background: #111827; color: #fff; border-radius: 16px;
+      padding: 28px 24px; text-align: center; margin-bottom: 24px;
     }
-    .tag { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #8c6d46; }
-    h1 { font-size: 28px; margin: 10px 0; color: #1f1f1f; }
-    .info { background: #faf8f4; border-radius: 12px; padding: 16px; margin: 18px 0; line-height: 1.6; font-size: 14px; }
-    .btn {
+    .hero .badge {
+      display: inline-block; background: #2563eb; color: #fff;
+      font-size: 11px; font-weight: bold; padding: 4px 12px;
+      border-radius: 20px; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .hero h1 { font-size: 24px; margin: 12px 0 8px; }
+    .hero p { font-size: 14px; color: #d1d5db; max-width: 520px; margin: auto; }
+
+    /* Section Title */
+    .section-title {
+      font-size: 18px; font-weight: bold; margin-bottom: 14px;
+      color: #111827; text-align: center;
+    }
+
+    /* Price List Grid */
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-bottom: 28px;
+    }
+    .price-card {
+      background: #fff; border-radius: 14px; padding: 20px;
+      border: 1px solid #e5e7eb; display: flex; flex-direction: column;
+      justify-content: space-between; box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .price-card.popular { border: 2px solid #2563eb; position: relative; }
+    .popular-tag {
+      position: absolute; top: -11px; right: 16px; background: #2563eb;
+      color: #fff; font-size: 10px; font-weight: bold; padding: 2px 10px;
+      border-radius: 12px; text-transform: uppercase;
+    }
+    .price-card h3 { font-size: 16px; color: #111827; }
+    .price-tag { font-size: 22px; font-weight: bold; color: #2563eb; margin: 8px 0; }
+    .price-tag span { font-size: 12px; font-weight: normal; color: #6b7280; }
+    .features { list-style: none; font-size: 13px; color: #4b5563; margin: 12px 0 18px; }
+    .features li { margin-bottom: 6px; padding-left: 18px; position: relative; }
+    .features li::before { content: "✓"; position: absolute; left: 0; color: #16a34a; font-weight: bold; }
+    .btn-order {
+      display: block; text-align: center; background: #111827; color: #fff;
+      text-decoration: none; padding: 10px; border-radius: 8px;
+      font-size: 13px; font-weight: bold;
+    }
+    .price-card.popular .btn-order { background: #2563eb; }
+
+    /* Divider & Demo Label */
+    .demo-divider {
+      text-align: center; margin: 32px 0 18px; position: relative;
+    }
+    .demo-label {
+      display: inline-block; background: #fef3c7; color: #92400e;
+      border: 1px solid #f59e0b; font-size: 12px; font-weight: bold;
+      padding: 6px 16px; border-radius: 20px; letter-spacing: 0.5px;
+    }
+    .demo-sub { font-size: 13px; color: #6b7280; margin-top: 6px; }
+
+    /* Demo Preview Frame (Undangan Digital) */
+    .preview-wrapper {
+      background: #e9e4d8; padding: 28px 16px; border-radius: 18px;
+      border: 2px dashed #cbd5e1;
+    }
+    .invite-card {
+      max-width: 440px; margin: auto; background: #fff;
+      border-radius: 16px; padding: 28px 22px; text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    .invite-tag { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #8c6d46; font-weight: bold; }
+    .invite-card h2 { font-size: 28px; margin: 10px 0; color: #1f1f1f; font-family: Georgia, serif; }
+    .invite-desc { font-size: 13px; color: #555; }
+    .invite-info {
+      background: #faf8f4; border-radius: 12px; padding: 16px;
+      margin: 18px 0; line-height: 1.6; font-size: 14px; border: 1px solid #efeae0;
+    }
+    .btn-invite {
       display: block; width: 100%; padding: 12px; margin-top: 10px;
-      border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 14px;
+      border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 13px;
     }
     .btn-wa { background: #1f8a5b; color: #fff; }
     .btn-map { background: #efeae0; color: #222; }
+
+    /* Footer */
+    .footer { text-align: center; font-size: 12px; color: #6b7280; margin-top: 24px; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="tag">Undangan Pernikahan</div>
-    <h1>(Nama) &amp; (Nama)</h1>
-    <p style="font-size:14px; color:#555;">Dengan memohon rahmat Tuhan, kami mengundang Anda untuk hadir:</p>
 
-    <div class="info">
-      <strong>Sabtu, 20 Desember 2026</strong><br />
-      Pukul 09.00 WIB – Selesai<br /><br />
-      <strong>Gedung Serbaguna Melati</strong><br />
-      Jl. Kenangan No. 12, Bogor
+  <div class="container">
+    <!-- HEADER JASA -->
+    <div class="hero">
+      <span class="badge">Praktis • Cepat • Terjangkau</span>
+      <h1>Jasa Pembuatan Web &amp; Undangan Digital</h1>
+      <p>Solusi halaman web simpel tanpa ribet untuk kebutuhan acara, profil pribadi, maupun katalog UMKM.</p>
     </div>
 
-    <a class="btn btn-wa" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20undangan%20(Nama)%20%26%20(Nama)" target="_blank">
-      Konfirmasi via WhatsApp
-    </a>
-    <a class="btn btn-map" href="https://maps.google.com/?q=Bogor" target="_blank">
-      Buka Peta Lokasi
-    </a>
+    <!-- PRICE LIST -->
+    <div class="section-title">Daftar Harga Paket Layanan</div>
+    <div class="pricing-grid">
+
+      <!-- Paket 1 -->
+      <div class="price-card">
+        <div>
+          <h3>Digital Business Card</h3>
+          <div class="price-tag">Rp 35.000 <span>/ sekali bayar</span></div>
+          <ul class="features">
+            <li>Profil singkat &amp; foto</li>
+            <li>Tombol langsung ke WA &amp; Sosmed</li>
+            <li>Gratis QR Code siap cetak</li>
+            <li>Pengerjaan 1 hari jadi</li>
+            <li>Gratis 2x revisi teks</li>
+          </ul>
+        </div>
+        <a class="btn-order" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20Paket%20Digital%20Business%20Card%20(35rb)" target="_blank">Pesan Paket Ini</a>
+      </div>
+
+      <!-- Paket 2 (Terlaris) -->
+      <div class="price-card popular">
+        <span class="popular-tag">Terlaris</span>
+        <div>
+          <h3>Undangan Digital Web</h3>
+          <div class="price-tag">Rp 50.000 <span>/ acara</span></div>
+          <ul class="features">
+            <li>Desain elegan &amp; responsif di HP</li>
+            <li>Info tanggal, waktu &amp; hitung mundur</li>
+            <li>Integrasi tombol Google Maps</li>
+            <li>Konfirmasi kehadiran via WA</li>
+            <li>Gratis 2x revisi data</li>
+          </ul>
+        </div>
+        <a class="btn-order" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20Paket%20Undangan%20Digital%20(50rb)" target="_blank">Pesan Paket Ini</a>
+      </div>
+
+      <!-- Paket 3 -->
+      <div class="price-card">
+        <div>
+          <h3>Landing Page UMKM</h3>
+          <div class="price-tag">Rp 85.000 <span>/ halaman</span></div>
+          <ul class="features">
+            <li>Halaman profil usaha / katalog</li>
+            <li>Daftar produk &amp; harga lengkap</li>
+            <li>Tombol order langsung ke WA</li>
+            <li>Gratis hosting link siap sebar</li>
+            <li>Gratis 3x revisi konten</li>
+          </ul>
+        </div>
+        <a class="btn-order" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20Paket%20Landing%20Page%20UMKM%20(85rb)" target="_blank">Pesan Paket Ini</a>
+      </div>
+
+    </div>
+
+    <!-- PEMBATAS CONTOH -->
+    <div class="demo-divider">
+      <span class="demo-label">👇 CONTOH TAMPILAN HASIL JADI (DEMO)</span>
+      <p class="demo-sub">Simulasi tampilan Undangan Digital saat dibuka melalui ponsel tamu</p>
+    </div>
+
+    <!-- HALAMAN CONTOH UNDANGAN WEB -->
+    <div class="preview-wrapper">
+      <div class="invite-card">
+        <div class="invite-tag">Undangan Pernikahan</div>
+        <h2>(Nama) &amp; (Nama)</h2>
+        <p class="invite-desc">Dengan memohon rahmat Tuhan, kami mengundang Anda untuk hadir di acara kami:</p>
+
+        <div class="invite-info">
+          <strong>Sabtu, 20 Desember 2026</strong><br />
+          Pukul 09.00 WIB – Selesai<br /><br />
+          <strong>Gedung Serbaguna Melati</strong><br />
+          Jl. Kenangan No. 12, Bogor
+        </div>
+
+        <a class="btn-invite btn-wa" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20undangan%20(Nama)%20%26%20(Nama)" target="_blank">
+          Konfirmasi via WhatsApp
+        </a>
+        <a class="btn-invite btn-map" href="https://maps.google.com/?q=Bogor" target="_blank">
+          Buka Peta Lokasi
+        </a>
+      </div>
+    </div>
+
+    <div class="footer">
+      Butuh paket bundling atau tanya-tanya dulu? Klik tombol pesan di atas untuk chat langsung.
+    </div>
   </div>
+
 </body>
 </html>
