@@ -5,95 +5,223 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jasa Pembuatan Website, Undangan Digital &amp; Kartu Nama</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
-    body { background: #f2f4f7; color: #1f2937; padding: 24px 16px; line-height: 1.5; }
-    .container { max-width: 760px; margin: auto; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    
+    /* Palet Warna: Slate Dark & Emerald/Gold Muted (Elegan, adem di mata, tidak silau) */
+    body { 
+      background: #0f172a; 
+      color: #e2e8f0; 
+      padding: 28px 16px; 
+      line-height: 1.6; 
+    }
+    .container { max-width: 780px; margin: auto; }
 
     /* Header / Hero */
     .hero {
-      background: #111827; color: #fff; border-radius: 16px;
-      padding: 28px 24px; text-align: center; margin-bottom: 24px;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 32px 24px;
+      text-align: center;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
     }
     .hero .badge {
-      display: inline-block; background: #2563eb; color: #fff;
-      font-size: 11px; font-weight: bold; padding: 4px 12px;
-      border-radius: 20px; letter-spacing: 1px; text-transform: uppercase;
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
-    .hero h1 { font-size: 24px; margin: 12px 0 8px; }
-    .hero p { font-size: 14px; color: #d1d5db; max-width: 520px; margin: auto; }
+    .hero h1 { font-size: 26px; margin: 14px 0 8px; color: #f8fafc; letter-spacing: -0.3px; }
+    .hero p { font-size: 14px; color: #94a3b8; max-width: 520px; margin: auto; }
 
     /* Section Title */
     .section-title {
-      font-size: 18px; font-weight: bold; margin-bottom: 14px;
-      color: #111827; text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: #f8fafc;
+      text-align: center;
     }
 
     /* Price List Grid */
     .pricing-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px; margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 34px;
     }
     .price-card {
-      background: #fff; border-radius: 14px; padding: 20px;
-      border: 1px solid #e5e7eb; display: flex; flex-direction: column;
-      justify-content: space-between; box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 22px;
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .price-card.popular { border: 2px solid #2563eb; position: relative; }
+    .price-card:hover { transform: translateY(-3px); border-color: #475569; }
+    
+    .price-card.popular {
+      border: 1.5px solid #10b981;
+      background: linear-gradient(180deg, #1e293b 0%, #172536 100%);
+      position: relative;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.12);
+    }
     .popular-tag {
-      position: absolute; top: -11px; right: 16px; background: #2563eb;
-      color: #fff; font-size: 10px; font-weight: bold; padding: 2px 10px;
-      border-radius: 12px; text-transform: uppercase;
+      position: absolute;
+      top: -11px;
+      right: 16px;
+      background: #10b981;
+      color: #064e3b;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
-    .price-card h3 { font-size: 16px; color: #111827; }
-    .price-tag { font-size: 22px; font-weight: bold; color: #2563eb; margin: 8px 0; }
-    .price-tag span { font-size: 12px; font-weight: normal; color: #6b7280; }
-    .features { list-style: none; font-size: 13px; color: #4b5563; margin: 12px 0 18px; }
-    .features li { margin-bottom: 6px; padding-left: 18px; position: relative; }
-    .features li::before { content: "✓"; position: absolute; left: 0; color: #16a34a; font-weight: bold; }
+    .price-card h3 { font-size: 16px; color: #f1f5f9; }
+    .price-tag { font-size: 24px; font-weight: 700; color: #34d399; margin: 8px 0; }
+    .price-tag span { font-size: 12px; font-weight: normal; color: #94a3b8; }
+    .features { list-style: none; font-size: 13px; color: #cbd5e1; margin: 12px 0 20px; }
+    .features li { margin-bottom: 8px; padding-left: 20px; position: relative; }
+    .features li::before { content: "✓"; position: absolute; left: 0; color: #10b981; font-weight: bold; }
+    
     .btn-order {
-      display: block; text-align: center; background: #111827; color: #fff;
-      text-decoration: none; padding: 10px; border-radius: 8px;
-      font-size: 13px; font-weight: bold;
+      display: block;
+      text-align: center;
+      background: #334155;
+      color: #f8fafc;
+      text-decoration: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s;
     }
-    .price-card.popular .btn-order { background: #2563eb; }
+    .btn-order:hover { background: #475569; }
+    .price-card.popular .btn-order { background: #10b981; color: #022c22; font-weight: 700; }
+    .price-card.popular .btn-order:hover { background: #34d399; }
 
     /* Divider & Demo Label */
-    .demo-divider {
-      text-align: center; margin: 32px 0 18px; position: relative;
-    }
+    .demo-divider { text-align: center; margin: 36px 0 20px; }
     .demo-label {
-      display: inline-block; background: #fef3c7; color: #92400e;
-      border: 1px solid #f59e0b; font-size: 12px; font-weight: bold;
-      padding: 6px 16px; border-radius: 20px; letter-spacing: 0.5px;
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.12);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
     }
-    .demo-sub { font-size: 13px; color: #6b7280; margin-top: 6px; }
+    .demo-sub { font-size: 13px; color: #94a3b8; margin-top: 8px; }
 
-    /* Demo Preview Frame (Undangan Digital) */
+    /* Modern Phone Mockup Preview (Undangan Digital) */
     .preview-wrapper {
-      background: #e9e4d8; padding: 28px 16px; border-radius: 18px;
-      border: 2px dashed #cbd5e1;
+      background: #131c31;
+      padding: 32px 16px;
+      border-radius: 22px;
+      border: 1px solid #293548;
     }
-    .invite-card {
-      max-width: 440px; margin: auto; background: #fff;
-      border-radius: 16px; padding: 28px 22px; text-align: center;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    .phone-frame {
+      max-width: 400px;
+      margin: auto;
+      background: #1c1917; /* Warm dark stone */
+      border: 6px solid #292524;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+      color: #f5f5f4;
     }
-    .invite-tag { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #8c6d46; font-weight: bold; }
-    .invite-card h2 { font-size: 28px; margin: 10px 0; color: #1f1f1f; font-family: Georgia, serif; }
-    .invite-desc { font-size: 13px; color: #555; }
+    .invite-cover {
+      background: linear-gradient(180deg, rgba(28,25,23,0.4) 0%, #1c1917 100%),
+                  radial-gradient(circle at top, #44403c, #1c1917);
+      padding: 36px 24px 24px;
+      text-align: center;
+      border-bottom: 1px solid #292524;
+    }
+    .invite-tag {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #d6b88d; /* Soft champagne gold */
+      font-weight: 600;
+    }
+    .invite-cover h2 {
+      font-size: 30px;
+      margin: 12px 0 6px;
+      color: #fafaf9;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: normal;
+    }
+    .invite-date-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 14px;
+      border-radius: 20px;
+      background: rgba(214, 184, 141, 0.12);
+      border: 1px solid rgba(214, 184, 141, 0.3);
+      color: #e7d3b5;
+      font-size: 12px;
+    }
+
+    .invite-body { padding: 22px; text-align: center; }
+    .invite-desc { font-size: 12.5px; color: #a8a29e; line-height: 1.6; }
+
+    /* Countdown Mini Bar */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .cd-box {
+      background: #292524;
+      border: 1px solid #3f3a36;
+      border-radius: 10px;
+      padding: 8px 4px;
+    }
+    .cd-num { font-size: 16px; font-weight: 700; color: #d6b88d; display: block; }
+    .cd-txt { font-size: 10px; color: #a8a29e; text-transform: uppercase; }
+
     .invite-info {
-      background: #faf8f4; border-radius: 12px; padding: 16px;
-      margin: 18px 0; line-height: 1.6; font-size: 14px; border: 1px solid #efeae0;
+      background: #24201e;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 16px 0;
+      font-size: 13px;
+      border: 1px solid #38322e;
+      color: #e7e5e4;
     }
+    .invite-info strong { color: #d6b88d; font-size: 14px; }
+
     .btn-invite {
-      display: block; width: 100%; padding: 12px; margin-top: 10px;
-      border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 13px;
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      transition: opacity 0.2s;
     }
-    .btn-wa { background: #1f8a5b; color: #fff; }
-    .btn-map { background: #efeae0; color: #222; }
+    .btn-invite:hover { opacity: 0.9; }
+    .btn-wa { background: #d6b88d; color: #1c1917; }
+    .btn-map { background: #292524; color: #e7e5e4; border: 1px solid #44403c; }
 
     /* Footer */
-    .footer { text-align: center; font-size: 12px; color: #6b7280; margin-top: 24px; }
+    .footer { text-align: center; font-size: 12px; color: #64748b; margin-top: 28px; }
   </style>
 </head>
 <body>
@@ -123,7 +251,7 @@
             <li>Gratis 2x revisi teks</li>
           </ul>
         </div>
-        <a class="btn-order" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20Paket%20Digital%20Business%20Card%20(35rb)" target="_blank">Pesan Paket Ini</a>
+        <a class="btn-order" href="https://wa.me/6285719017124?text=Halo%2C%20saya%20mau%20pesan%20Paket%20Digital%20Business%20Card%20(35rb)" target="_blank">Pesan Paket Ini</a>
       </div>
 
       <!-- Paket 2 (Terlaris) -->
@@ -133,67 +261,17 @@
           <h3>Undangan Digital Web</h3>
           <div class="price-tag">Rp 50.000 <span>/ acara</span></div>
           <ul class="features">
-            <li>Desain elegan &amp; responsif di HP</li>
+            <li>Desain modern &amp; responsif di HP</li>
             <li>Info tanggal, waktu &amp; hitung mundur</li>
             <li>Integrasi tombol Google Maps</li>
             <li>Konfirmasi kehadiran via WA</li>
             <li>Gratis 2x revisi data</li>
           </ul>
         </div>
-        <a class="btn-order" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20Paket%20Undangan%20Digital%20(50rb)" target="_blank">Pesan Paket Ini</a>
+        <a class="btn-order" href="https://wa.me/6285719017124?text=Halo%2C%20saya%20mau%20pesan%20Paket%20Undangan%20Digital%20(50rb)" target="_blank">Pesan Paket Ini</a>
       </div>
 
       <!-- Paket 3 -->
       <div class="price-card">
         <div>
-          <h3>Landing Page UMKM</h3>
-          <div class="price-tag">Rp 85.000 <span>/ halaman</span></div>
-          <ul class="features">
-            <li>Halaman profil usaha / katalog</li>
-            <li>Daftar produk &amp; harga lengkap</li>
-            <li>Tombol order langsung ke WA</li>
-            <li>Gratis hosting link siap sebar</li>
-            <li>Gratis 3x revisi konten</li>
-          </ul>
-        </div>
-        <a class="btn-order" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20Paket%20Landing%20Page%20UMKM%20(85rb)" target="_blank">Pesan Paket Ini</a>
-      </div>
-
-    </div>
-
-    <!-- PEMBATAS CONTOH -->
-    <div class="demo-divider">
-      <span class="demo-label">👇 CONTOH TAMPILAN HASIL JADI (DEMO)</span>
-      <p class="demo-sub">Simulasi tampilan Undangan Digital saat dibuka melalui ponsel tamu</p>
-    </div>
-
-    <!-- HALAMAN CONTOH UNDANGAN WEB -->
-    <div class="preview-wrapper">
-      <div class="invite-card">
-        <div class="invite-tag">Undangan Pernikahan</div>
-        <h2>(Nama) &amp; (Nama)</h2>
-        <p class="invite-desc">Dengan memohon rahmat Tuhan, kami mengundang Anda untuk hadir di acara kami:</p>
-
-        <div class="invite-info">
-          <strong>Sabtu, 20 Desember 2026</strong><br />
-          Pukul 09.00 WIB – Selesai<br /><br />
-          <strong>Gedung Serbaguna Melati</strong><br />
-          Jl. Kenangan No. 12, Bogor
-        </div>
-
-        <a class="btn-invite btn-wa" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20undangan%20(Nama)%20%26%20(Nama)" target="_blank">
-          Konfirmasi via WhatsApp
-        </a>
-        <a class="btn-invite btn-map" href="https://maps.google.com/?q=Bogor" target="_blank">
-          Buka Peta Lokasi
-        </a>
-      </div>
-    </div>
-
-    <div class="footer">
-      Butuh paket bundling atau tanya-tanya dulu? Klik tombol pesan di atas untuk chat langsung.
-    </div>
-  </div>
-
-</body>
-</html>
+          <h3>Landing
